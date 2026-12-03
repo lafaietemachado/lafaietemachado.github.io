@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lafaiete Machado · QA Engineer</title>
+<meta name="description" content="Portfólio de Lafaiete Rodrigues Machado, QA Engineer: automação com Playwright e Cypress, testes de API e contrato, performance com k6 e documentação de QA.">
+<meta property="og:title" content="Lafaiete Machado · QA Engineer">
+<meta property="og:description" content="Projetos de automação de testes, API, performance e documentação de QA, todos rodando e com relatório público.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #EEF1F4;
+    --tinta: #14202B;
+    --suave: #5A6876;
+    --linha: #CCD4DC;
+    --passou: #1F8A5B;
+    --bug: #C8372D;
+    --link: #2F5BD3;
+    --terminal: #1B2733;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--papel); color: var(--tinta);
+    font: 17px/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .pagina { max-width: 780px; margin: 0 auto; padding: 64px 24px 80px; }
+
+  /* Topo */
+  .topo h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+  .topo p.papel { font-size: 21px; margin: 14px 0 0; color: var(--suave); }
+  .topo p.papel strong { color: var(--tinta); font-weight: 600; }
+  .contatos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; font-weight: 600; }
+
+  /* Execução (elemento principal) */
+  .execucao {
+    margin: 44px 0 0; background: var(--terminal); color: #DCE4EC; border-radius: 12px;
+    padding: 22px 24px; font: 14.5px/1.75 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto;
+  }
+  .execucao .cmd { color: #8FA3B6; }
+  .execucao .ok { color: #5BD69A; }
+  .execucao .t { color: #6F8396; }
+  .execucao .total { color: #5BD69A; font-weight: 600; }
+  .execucao p { margin: 0; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .execucao p { opacity: 0; animation: aparece 0.01s forwards; }
+    .execucao p:nth-child(1) { animation-delay: .15s }
+    .execucao p:nth-child(2) { animation-delay: .55s }
+    .execucao p:nth-child(3) { animation-delay: .8s }
+    .execucao p:nth-child(4) { animation-delay: 1.05s }
+    .execucao p:nth-child(5) { animation-delay: 1.3s }
+    .execucao p:nth-child(6) { animation-delay: 1.55s }
+    .execucao p:nth-child(7) { animation-delay: 1.8s }
+    .execucao p:nth-child(8) { animation-delay: 2.25s }
+    @keyframes aparece { to { opacity: 1; } }
+  }
+
+  /* Seções */
+  section { margin-top: 72px; }
+  h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .intro { color: var(--suave); margin: 0 0 26px; max-width: 62ch; }
+
+  /* Projetos como suítes */
+  .suite { border-top: 1px solid var(--linha); padding: 24px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; }
+  .suite:last-child { border-bottom: 1px solid var(--linha); }
+  .suite h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .suite .stack { color: var(--suave); font-size: 15px; margin: 2px 0 8px; }
+  .suite p.desc { margin: 0; max-width: 60ch; }
+  .suite .links { display: flex; gap: 18px; margin-top: 12px; font-weight: 600; font-size: 16px; }
+  .placar { text-align: right; align-self: start; font: 600 15px/1.3 "JetBrains Mono", monospace; color: var(--passou); white-space: nowrap; }
+  .placar span { display: block; font: 400 13px/1.4 "Bricolage Grotesque", sans-serif; color: var(--suave); margin-top: 4px; }
+
+  /* Bugs */
+  .bugs { list-style: none; padding: 0; margin: 0; }
+  .bugs li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--linha); }
+  .bugs li:last-child { border-bottom: 1px solid var(--linha); }
+  .bugs .id { font: 600 14px/1.6 "JetBrains Mono", monospace; color: var(--bug); }
+  .bugs .sev { color: var(--suave); font-size: 15px; }
+
+  /* Como trabalho */
+  .passos { padding-left: 1.3em; margin: 0; }
+  .passos li { margin-bottom: 12px; padding-left: 4px; }
+  .passos li::marker { font-weight: 800; color: var(--passou); }
+
+  /* Ferramentas */
+  .ferramentas { display: grid; grid-template-columns: 180px 1fr; gap: 10px 24px; margin: 0; }
+  .ferramentas dt { font-weight: 600; }
+  .ferramentas dd { margin: 0; color: var(--suave); }
+
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 15px; }
+
+  @media (max-width: 600px) {
+    .pagina { padding-top: 40px; }
+    .suite { grid-template-columns: 1fr; }
+    .placar { text-align: left; }
+    .ferramentas { grid-template-columns: 1fr; gap: 2px; }
+    .ferramentas dd { margin-bottom: 12px; }
+    .bugs li { grid-template-columns: 1fr; gap: 2px; }
+    .execucao { font-size: 13px; padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <header class="topo">
+    <h1>Lafaiete Machado</h1>
+    <p class="papel"><strong>QA Engineer</strong> em São Paulo. Testo software do requisito à pipeline: análise, automação Web e de API, performance e bugs bem reportados.</p>
+    <nav class="contatos" aria-label="Contatos">
+      <a href="https://www.linkedin.com/in/lafaietemachado">LinkedIn</a>
+      <a href="https://github.com/lafaietemachado">GitHub</a>
+      <a href="#projetos">Projetos</a>
+    </nav>
+
+    <div class="execucao" role="img" aria-label="Resumo em formato de execução de testes: 5 projetos, 68 testes automatizados passando, teste de performance e 4 bugs documentados">
+      <p class="cmd">$ npx run portfolio --perfil lafaiete</p>
+      <p><span class="ok">✓</span> Playwright · Web e API, 15 testes <span class="t">(passou)</span></p>
+      <p><span class="ok">✓</span> API ServeRest · contrato e regras de negócio, 28 testes <span class="t">(passou)</span></p>
+      <p><span class="ok">✓</span> Cypress + Cucumber · 25 cenários BDD em português <span class="t">(passou)</span></p>
+      <p><span class="ok">✓</span> k6 · smoke, carga, estresse e pico com metas de desempenho <span class="t">(passou)</span></p>
+      <p><span class="ok">✓</span> Documentação de QA · plano, técnicas, cenários e relatório <span class="t">(entregue)</span></p>
+      <p><span class="ok">✓</span> 4 bugs reais encontrados e documentados com evidência</p>
+      <p class="total">68 testes automatizados · todos rodando no GitHub Actions</p>
+    </div>
+  </header>
+
+  <section id="projetos" aria-labelledby="titulo-projetos">
+    <h2 id="titulo-projetos">Projetos</h2>
+    <p class="intro">Todos rodam sozinhos a cada alteração no GitHub Actions. Onde há relatório, ele mostra a última execução real.</p>
+
+    <article class="suite">
+      <div>
+        <h3>Testes de API com contrato</h3>
+        <p class="stack">Playwright, TypeScript, Zod, Faker</p>
+        <p class="desc">CRUD, autorização (401 e 403), regras de negócio do carrinho e validação do formato de cada resposta. A pipeline sobe a própria API para o resultado não depender da internet.</p>
+        <div class="links">
+          <a href="https://lafaietemachado.github.io/Projeto_API_ServeRest/">Ver relatório</a>
+          <a href="https://github.com/lafaietemachado/Projeto_API_ServeRest">Ver código</a>
+        </div>
+      </div>
+      <div class="placar">28 / 28<span>testes passando</span></div>
+    </article>
+
+    <article class="suite">
+      <div>
+        <h3>Cypress com BDD em português</h3>
+        <p class="stack">Cypress, Cucumber, TypeScript</p>
+        <p class="desc">Login, carrinho, ordenação e checkout escritos em Dado / Quando / Então, com Esquema do Cenário e Page Objects. Na primeira execução, a automação encontrou um erro de arredondamento no subtotal da loja.</p>
+        <div class="links">
+          <a href="https://lafaietemachado.github.io/Projeto_Cypress_BDD/">Ver relatório</a>
+          <a href="https://github.com/lafaietemachado/Projeto_Cypress_BDD">Ver código</a>
+        </div>
+      </div>
+      <div class="placar">25 / 25<span>cenários passando</span></div>
+    </article>
+
+    <article class="suite">
+      <div>
+        <h3>Playwright Web e API</h3>
+        <p class="stack">Playwright, TypeScript, GitHub Actions</p>
+        <p class="desc">Compra de ponta a ponta numa loja de demonstração e CRUD completo numa API de reservas, com fixtures customizadas e seletores estáveis.</p>
+        <div class="links">
+          <a href="https://github.com/lafaietemachado/Projeto_Playwright">Ver código</a>
+        </div>
+      </div>
+      <div class="placar">15 / 15<span>testes passando</span></div>
+    </article>
+
+    <article class="suite">
+      <div>
+        <h3>Performance com k6</h3>
+        <p class="stack">k6, JavaScript, GitHub Pages</p>
+        <p class="desc">Jornada de compra simulada com até 200 usuários virtuais. Metas de tempo de resposta e taxa de erro por rota decidem se a pipeline aprova.</p>
+        <div class="links">
+          <a href="https://lafaietemachado.github.io/Projeto_Performance_k6/">Ver relatório</a>
+          <a href="https://github.com/lafaietemachado/Projeto_Performance_k6">Ver código</a>
+        </div>
+      </div>
+      <div class="placar">4 tipos<span>smoke, carga, estresse, pico</span></div>
+    </article>
+
+    <article class="suite">
+      <div>
+        <h3>Documentação de QA</h3>
+        <p class="stack">Plano de testes, pairwise, BDD, teste exploratório</p>
+        <p class="desc">O trabalho de análise que vem antes da automação: histórias e critérios de aceite, plano com análise de risco, técnicas de teste (270 combinações reduzidas a 17 com pairwise), matriz de rastreabilidade e relatório final.</p>
+        <div class="links">
+          <a href="https://github.com/lafaietemachado/Projeto_Documentacao_QA">Ver documentação</a>
+        </div>
+      </div>
+      <div class="placar">15<span>cenários rastreados</span></div>
+    </article>
+  </section>
+
+  <section aria-labelledby="titulo-bugs">
+    <h2 id="titulo-bugs">Bugs que encontrei</h2>
+    <p class="intro">Defeitos reais da loja de demonstração Swag Labs, cada um com passos, esperado × obtido e print marcado.</p>
+    <ul class="bugs">
+      <li><span class="id">BUG-001</span><div><a href="https://github.com/lafaietemachado/Projeto_Documentacao_QA/blob/main/bugs/BUG-001-subtotal-arredondamento.md">Subtotal do pedido aparece como $57.980000000000004</a><div class="sev">Encontrado pela automação. Severidade média, prioridade alta</div></div></li>
+      <li><span class="id">BUG-004</span><div><a href="https://github.com/lafaietemachado/Projeto_Documentacao_QA/blob/main/bugs/BUG-004-produtos-nao-vao-ao-carrinho.md">Três produtos não entram no carrinho</a><div class="sev">Teste exploratório. Severidade alta</div></div></li>
+      <li><span class="id">BUG-003</span><div><a href="https://github.com/lafaietemachado/Projeto_Documentacao_QA/blob/main/bugs/BUG-003-ordenacao-nao-funciona.md">A ordenação da vitrine não tem efeito</a><div class="sev">Teste exploratório. Severidade média</div></div></li>
+      <li><span class="id">BUG-002</span><div><a href="https://github.com/lafaietemachado/Projeto_Documentacao_QA/blob/main/bugs/BUG-002-fotos-iguais.md">Todos os produtos mostram a mesma foto</a><div class="sev">Teste exploratório. Severidade média</div></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="titulo-como">
+    <h2 id="titulo-como">Como eu trabalho</h2>
+    <ol class="passos">
+      <li>Leio a história antes de testar e levo as dúvidas para o refinamento.</li>
+      <li>Priorizo por risco: o que mais dói para o cliente é testado primeiro.</li>
+      <li>Escrevo cenários que qualquer pessoa do time entende, em Dado / Quando / Então.</li>
+      <li>Automatizo a regressão e exploro o que é novo.</li>
+      <li>Reporto o bug com passos, evidência e impacto, para ser corrigido rápido.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="titulo-ferramentas">
+    <h2 id="titulo-ferramentas">Ferramentas</h2>
+    <dl class="ferramentas">
+      <dt>Automação</dt><dd>Playwright, Cypress, Selenium, Cucumber</dd>
+      <dt>API e performance</dt><dd>Postman, Rest Assured, Swagger/OpenAPI, testes de contrato, k6, JMeter</dd>
+      <dt>Linguagens</dt><dd>TypeScript, JavaScript, Java, SQL</dd>
+      <dt>Gestão e CI/CD</dt><dd>Azure DevOps e Test Plans, GitHub Actions, GitLab CI, Jira, Git</dd>
+      <dt>Observabilidade</dt><dd>Grafana, Kibana</dd>
+      <dt>Métodos</dt><dd>Scrum, Kanban, BDD (certificações SFPC e KEPC)</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>Aberto a oportunidades de QA e automação de testes, de preferência remotas. Vamos conversar pelo <a href="https://www.linkedin.com/in/lafaietemachado">LinkedIn</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
